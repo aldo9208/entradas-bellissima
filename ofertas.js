@@ -178,7 +178,7 @@ window.ofOpen = function(){
 
 const SCREEN = ''
 + '<div id="s-ofertas" class="screen">'
-+ '  <div class="topbar"><button class="btn-ico" onclick="show(\'s-home\');window.renderHome&&window.renderHome()">←</button><h2>🏷️ Ofertas y márgenes</h2></div>'
++ '  <div class="topbar"><button class="btn-ico" onclick="show(\'s-home\');window.renderHome&&window.renderHome()">←</button><h2>📐 Márgenes</h2></div>'
 + '  <p style="font-size:13px;color:var(--muted,#777);margin-bottom:12px">Ofertas vigentes por sucursal, cambios de costo y precio público, y margen por categoría. Se actualiza con los reportes de SAIT.</p>'
 + '  <div id="ofertas-body"></div>'
 + '</div>';
@@ -194,7 +194,7 @@ function initUIO(n){
   if(!document.getElementById('of-navbtn')){
     let ref = document.getElementById('vent-navbtn') || document.getElementById('niv-navbtn') || document.getElementById('rz-navbtn') || document.getElementById('gar-navbtn');
     const nb = document.createElement('button'); nb.id='of-navbtn'; nb.className = ref?ref.className:'btn btn-sm btn-s';
-    nb.textContent = '🏷️ Ofertas';
+    nb.textContent = '📐 Márgenes';
     nb.setAttribute('onclick', "(window.__gate?window.__gate:function(f){f()})(function(){ofOpen()})");
     if(ref && ref.parentNode) ref.parentNode.insertBefore(nb, ref.nextSibling); else home.insertBefore(nb, home.firstChild);
   }
