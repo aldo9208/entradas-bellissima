@@ -23,9 +23,11 @@ function inyectarInput(){
       + '<input id="rec-folio-sait" type="text" autocomplete="off" placeholder="Captura el folio de la entrada en SAIT" '
       + 'style="width:100%;box-sizing:border-box;padding:9px 11px;border:1px solid #ccc;border-radius:8px;font-size:14px">';
     card.appendChild(wrap);
+    const nuevo = document.getElementById('rec-folio-sait');
+    if(nuevo) nuevo.addEventListener('input', function(){ nuevo.style.borderColor = '#ccc'; });
   }
   const inp = document.getElementById('rec-folio-sait');
-  if(inp) inp.value = ''; // se limpia en cada recepción
+  if(inp){ inp.value = ''; inp.style.borderColor = '#ccc'; } // se limpia en cada recepción
 }
 
 // ---- 2. Mostrar el folio SAIT en el detalle ----
@@ -52,12 +54,24 @@ async function inyectarDetalle(recId){
 let hooked = false;
 function hook(){
   if(hooked) return true;
-  if(typeof window.iniciarRecepcion !== 'function' || typeof window.verDetalle !== 'function') return false;
+  if(typeof window.iniciarRecepcion !== 'function' || typeof window.verDetalle !== 'function' || typeof window.confirmarRecepcion !== 'function') return false;
   hooked = true;
   const origIni = window.iniciarRecepcion;
   window.iniciarRecepcion = function(){ const r = origIni.apply(this, arguments); setTimeout(inyectarInput, 80); return r; };
   const origVer = window.verDetalle;
   window.verDetalle = function(recId){ const r = origVer.apply(this, arguments); setTimeout(function(){ inyectarDetalle(recId); }, 60); return r; };
+  // Folio SAIT obligatorio: no deja confirmar sin capturarlo.
+  const origConf = window.confirmarRecepcion;
+  window.confirmarRecepcion = function(){
+    const e = document.getElementById('rec-folio-sait');
+    const v = e ? String(e.value).trim() : '';
+    if(!v){
+      alert('Captura el folio de entrada (SAIT) antes de confirmar la recepción.');
+      if(e){ e.focus(); e.style.borderColor = '#dc2626'; e.scrollIntoView({block:'center'}); }
+      return;
+    }
+    return origConf.apply(this, arguments);
+  };
   return true;
 }
 let tries = 0;
