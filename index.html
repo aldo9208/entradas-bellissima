@@ -744,6 +744,7 @@ window.confirmarRecepcion = async function(){
   const recepcion = {
     id: Date.now().toString(),
     traspasoId: t.id,
+    folioSait: (function(){var e=document.getElementById('rec-folio-sait');return e?String(e.value).trim():'';})(),
     folio: t.folio,
     sucOrig: t.sucOrig||'—',
     sucDest,
@@ -2865,5 +2866,6 @@ window.eliminarAjuste = async function(){
 <script type="module" src="./ventas.js?v=1"></script>
 <script type="module" src="./ofertas.js?v=2"></script>
 <script src="./menu.js?v=1"></script>
+<script type="module" src="./recfolio.js?v=1"></script>
 </body>
 </html>
